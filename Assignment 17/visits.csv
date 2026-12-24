@@ -1,0 +1,6 @@
+PatientId,Department,BilledAmount,IsInsured
+P-101,Cardiology,12500.00,true
+P-102,Orthopedics,8400.00,false
+P-103,Cardiology,19200.00,true
+P-104,Pediatrics,4200.00,true
+P-105,Orthopedics,6800.00,false
