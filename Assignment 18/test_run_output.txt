@@ -1,0 +1,33 @@
+=== BEFORE FIX (Running against BuggyDiscountCalculator) ===
+$ dotnet test
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed Calculate_WhenCouponAndLoyaltyBothApply_ShouldNotStackDiscounts [12 ms]
+  Error Message:
+     Assert.That(result.TotalDiscountApplied, Is.EqualTo(150m))
+  Expected: 150.0m
+  But was:  250.0m   <-- Defect reproduced: 100m coupon + 150m loyalty stacked!
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+
+
+=== AFTER FIX + TDD DISCOUNT CAP RULE (Running full suite against DiscountCalculator) ===
+$ dotnet test
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Passed Calculate_WhenCouponAndLoyaltyBothApply_ShouldNotStackDiscounts [4 ms]
+  Passed Calculate_RespectsMaximumDiscountCap(1000,400,False,300,700,"Coupon (Capped)") [< 1 ms]
+  Passed Calculate_RespectsMaximumDiscountCap(1000,200,False,200,800,"Coupon") [< 1 ms]
+  Passed Calculate_RespectsMaximumDiscountCap(500,0,False,0,500,"None") [< 1 ms]
+  Passed Calculate_WhenCouponExceedsLoyalty_AppliesOnlyCouponAndVerifiesLoyaltyCall [6 ms]
+  Passed NegativeOrderAmount_Throws [2 ms]
+  Passed NegativeCoupon_Throws [< 1 ms]
+
+Test Run Successful.
+Total tests: 7
+     Passed: 7
+     Failed: 0
